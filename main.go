@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"log"
 	"net/http"
 
@@ -55,7 +54,7 @@ func (s *server) getUser(w http.ResponseWriter, r *http.Request) {
 	user, err := users[id]
 
 	if !err {
-		fmt.Fprintln(w, "user not found", http.StatusNotFound)
+		http.Error(w, "user not found", http.StatusNotFound)
 		return
 	}
 
