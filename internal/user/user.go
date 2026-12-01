@@ -3,7 +3,7 @@ package user
 import "errors"
 
 var (
-	ErrNotFound = errors.New("user not found")
+	ErrNotFound     = errors.New("user not found")
 	ErrNameRequired = errors.New("name is missing")
 )
 
