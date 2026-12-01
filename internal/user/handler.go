@@ -11,10 +11,16 @@ type Handler struct {
 	svc *Service
 }
 
-func newHandler(svc *Service) *Handler {
+func NewHandler(svc *Service) *Handler {
 	return &Handler{
 		svc: svc,
 	}
+}
+
+func (h *Handler) Register(mux *http.ServeMux) {
+	mux.HandleFunc("GET /users", h.list)
+	mux.HandleFunc("GET /users/{id}", h.get)
+	mux.HandleFunc("POST /users", h.create)
 }
 
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) {

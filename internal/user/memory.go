@@ -12,7 +12,7 @@ type MemoryRepository struct {
 }
 
 func NewMemoryRepository() *MemoryRepository {
-	return &MemoryRepository{users: make(map[string]User)}
+	return &MemoryRepository{users: users}
 }
 
 func (r *MemoryRepository) Create(_ context.Context, u User) error {
