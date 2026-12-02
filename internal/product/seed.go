@@ -15,7 +15,7 @@ var products = []Product{
 
 func Seed(ctx context.Context, repo Repository) error {
 	for _, p := range products {
-		p.CreatedAt = time.Now()
+		p.CreatedAt = time.Now().UTC()
 
 		if err := repo.Create(ctx, p); err != nil {
 			return fmt.Errorf("seed %s: %w", p.Name, err)
