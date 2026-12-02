@@ -1,21 +1,9 @@
 package order
 
 import (
-	"errors"
 	"time"
 
 	"github.com/miyunguyen/e-commerce/internal/user"
-)
-
-var (
-	ErrNotFound          = errors.New("order not found")
-	ErrCustomerRequired  = errors.New("customer is missing")
-	ErrCustomerNotFound  = errors.New("customer not found")
-	ErrInvalidQuantity   = errors.New("invalid item's quantity")
-	ErrNoItem            = errors.New("order has no item")
-	ErrProductNotFound   = errors.New("product not found")
-	ErrInsufficientStock = errors.New("insufficient stock")
-	ErrUpdateStock       = errors.New("failed to update stock")
 )
 
 type Status string

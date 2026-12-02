@@ -1,13 +1,7 @@
 package product
 
 import (
-	"errors"
 	"time"
-)
-
-var (
-	ErrNotFound          = errors.New("product not found")
-	ErrInsufficientStock = errors.New("insufficient stock")
 )
 
 type Product struct {

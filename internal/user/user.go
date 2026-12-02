@@ -1,12 +1,5 @@
 package user
 
-import "errors"
-
-var (
-	ErrNotFound     = errors.New("user not found")
-	ErrNameRequired = errors.New("name is missing")
-)
-
 type User struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`

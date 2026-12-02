@@ -26,7 +26,7 @@ func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
 	productList, err := h.svc.List(r.Context())
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.Error(w, err)
 		return
 	}
 
@@ -39,7 +39,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	user, err := h.svc.Get(r.Context(), id)
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+		httpx.Error(w, err)
 		return
 	}
 

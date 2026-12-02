@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/miyunguyen/e-commerce/internal/platform/errorsx"
 )
 
 type Repository interface {
@@ -25,7 +26,7 @@ func NewService(repo Repository) *Service {
 
 func (s *Service) Create(ctx context.Context, payload CreateUserPayload) (User, error) {
 	if payload.Name == "" {
-		return User{}, ErrNameRequired
+		return User{}, errorsx.ErrUserNameRequired
 	}
 
 	newId := uuid.New().String()

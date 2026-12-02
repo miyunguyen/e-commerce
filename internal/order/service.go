@@ -7,6 +7,7 @@ import (
 
 	"github.com/google/uuid"
 
+	"github.com/miyunguyen/e-commerce/internal/platform/errorsx"
 	"github.com/miyunguyen/e-commerce/internal/product"
 	"github.com/miyunguyen/e-commerce/internal/user"
 )
@@ -33,17 +34,17 @@ func NewService(repo Repository, productRepo product.Repository, userRepo user.R
 
 func (s *Service) Create(ctx context.Context, payload PlaceOrderRequest) (Order, error) {
 	if payload.CustomerID == "" {
-		return Order{}, ErrCustomerRequired
+		return Order{}, errorsx.ErrCustomerRequired
 	}
 
 	user, err := s.userRepo.ByID(ctx, payload.CustomerID)
 
 	if err != nil || payload.CustomerID == "" {
-		return Order{}, ErrCustomerNotFound
+		return Order{}, errorsx.ErrCustomerNotFound
 	}
 
 	if len(payload.OrderItems) == 0 || payload.OrderItems == nil {
-		return Order{}, ErrNoItem
+		return Order{}, errorsx.ErrNoItem
 	}
 
 	var totalPrice = 0
@@ -56,11 +57,11 @@ func (s *Service) Create(ctx context.Context, payload PlaceOrderRequest) (Order,
 		product, err := s.productRepo.ByID(ctx, item.ProductID)
 
 		if err != nil {
-			return Order{}, ErrProductNotFound
+			return Order{}, errorsx.ErrProductNotFound
 		}
 
 		if item.Quantity <= 0 {
-			return Order{}, ErrInvalidQuantity
+			return Order{}, errorsx.ErrInvalidQuantity
 		}
 
 		totalPrice += item.Quantity * product.Price

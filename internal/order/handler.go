@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"github.com/miyunguyen/e-commerce/internal/platform/errorsx"
 	"github.com/miyunguyen/e-commerce/internal/platform/httpx"
 )
 
@@ -27,7 +28,7 @@ func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
 	userList, err := h.svc.List(r.Context())
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.Error(w, err)
 		return
 	}
 
@@ -40,7 +41,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	user, err := h.svc.Get(r.Context(), id)
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+		httpx.Error(w, err)
 		return
 	}
 
@@ -52,16 +53,14 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	err := json.NewDecoder(r.Body).Decode(&payload)
 
 	if err != nil {
-		http.Error(w, "error reading json", http.StatusBadRequest)
+		httpx.Error(w, errorsx.ErrReadingJSON)
 		return
 	}
 
 	newOrder, err := h.svc.Create(r.Context(), payload)
 
 	if err != nil {
-		// if errors.Is(err, ErrCustomerNotFound) || errors.Is(err, Er)
-
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.Error(w, err)
 		return
 	}
 

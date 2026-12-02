@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"sort"
 	"sync"
+
+	"github.com/miyunguyen/e-commerce/internal/platform/errorsx"
 )
 
 type MemoryRepository struct {
@@ -31,7 +33,7 @@ func (r *MemoryRepository) ByID(_ context.Context, id string) (Product, error) {
 	p, ok := r.products[id]
 
 	if !ok {
-		return Product{}, ErrNotFound
+		return Product{}, errorsx.ErrProductNotFound
 	}
 
 	return p, nil
@@ -59,7 +61,7 @@ func (r *MemoryRepository) UpdateByID(_ context.Context, id string, updatedProdu
 	_, ok := r.products[id]
 
 	if !ok {
-		return Product{}, ErrNotFound
+		return Product{}, errorsx.ErrProductNotFound
 	}
 
 	r.products[id] = updatedProduct
@@ -75,11 +77,11 @@ func (r *MemoryRepository) TakeStock(_ context.Context, quantities map[string]in
 		product, ok := r.products[id]
 
 		if !ok {
-			return ErrNotFound
+			return errorsx.ErrProductNotFound
 		}
 
 		if product.Stock < quantity {
-			return fmt.Errorf("%w: %s (%d left)", ErrInsufficientStock, product.Name, product.Stock)
+			return fmt.Errorf("%w: %s (%d left)", errorsx.ErrInsufficientStock, product.Name, product.Stock)
 		}
 
 		product.Stock -= quantity

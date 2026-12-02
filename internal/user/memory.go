@@ -4,6 +4,8 @@ import (
 	"context"
 	"sort"
 	"sync"
+
+	"github.com/miyunguyen/e-commerce/internal/platform/errorsx"
 )
 
 type MemoryRepository struct {
@@ -30,7 +32,7 @@ func (r *MemoryRepository) ByID(_ context.Context, id string) (User, error) {
 	u, ok := r.users[id]
 
 	if !ok {
-		return User{}, ErrNotFound
+		return User{}, errorsx.ErrUserNotFound
 	}
 
 	return u, nil
