@@ -18,13 +18,13 @@ func main() {
 	userSvc := user.NewService(userRepo)
 	userHandler := user.NewHandler(userSvc)
 
-	orderRepo := order.NewMemoryRepository()
-	orderSvc := order.NewService(orderRepo)
-	orderHandler := order.NewHandler(orderSvc)
-
 	productRepo := product.NewMemoryRepository()
 	productSvc := product.NewService(productRepo)
 	productHandler := product.NewHandler(productSvc)
+
+	orderRepo := order.NewMemoryRepository()
+	orderSvc := order.NewService(orderRepo, productRepo, userRepo)
+	orderHandler := order.NewHandler(orderSvc)
 
 	mux := http.NewServeMux()
 

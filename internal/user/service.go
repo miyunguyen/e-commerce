@@ -36,7 +36,7 @@ func (s *Service) Create(ctx context.Context, payload CreateUserPayload) (User, 
 	}
 
 	if err := s.repo.Create(ctx, newUser); err != nil {
-		return User{}, fmt.Errorf("create user: %w", err)
+		return User{}, fmt.Errorf("error create user: %w", err)
 	}
 
 	return newUser, nil
