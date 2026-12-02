@@ -8,6 +8,7 @@ type Repository interface {
 	Create(ctx context.Context, p Product) error
 	ByID(ctx context.Context, id string) (Product, error)
 	List(ctx context.Context) ([]Product, error)
+	UpdateByID(ctx context.Context, id string, p Product) (Product, error)
 }
 
 type Service struct {
