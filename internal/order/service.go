@@ -47,7 +47,7 @@ func (s *Service) Create(ctx context.Context, payload PlaceOrderRequest) (Order,
 	}
 
 	var totalPrice = 0
-	newStock := make(map[string]int)
+	quantities := make(map[string]int)
 
 	var orderItems []ItemDetail
 
@@ -59,17 +59,13 @@ func (s *Service) Create(ctx context.Context, payload PlaceOrderRequest) (Order,
 			return Order{}, ErrProductNotFound
 		}
 
-		if item.Quantity > product.Stock {
-			return Order{}, ErrInsufficientStock
-		}
-
 		if item.Quantity <= 0 {
 			return Order{}, ErrInvalidQuantity
 		}
 
 		totalPrice += item.Quantity * product.Price
 
-		newStock[item.ProductID] = product.Stock - item.Quantity
+		quantities[product.ID] += item.Quantity
 
 		orderItems = append(orderItems, ItemDetail{
 			ProductID:    product.ID,
@@ -79,20 +75,8 @@ func (s *Service) Create(ctx context.Context, payload PlaceOrderRequest) (Order,
 		})
 	}
 
-	for id, newQuantity := range newStock {
-		product, err := s.productRepo.ByID(ctx, id)
-
-		if err != nil {
-			return Order{}, ErrProductNotFound
-		}
-
-		product.Stock = newQuantity
-
-		_, err = s.productRepo.UpdateByID(ctx, id, product)
-
-		if err != nil {
-			return Order{}, ErrUpdateStock
-		}
+	if err := s.productRepo.TakeStock(ctx, quantities); err != nil {
+		return Order{}, err
 	}
 
 	newId := uuid.New().String()

@@ -9,6 +9,7 @@ type Repository interface {
 	ByID(ctx context.Context, id string) (Product, error)
 	List(ctx context.Context) ([]Product, error)
 	UpdateByID(ctx context.Context, id string, p Product) (Product, error)
+	TakeStock(ctx context.Context, quantities map[string]int) error
 }
 
 type Service struct {

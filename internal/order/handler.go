@@ -59,6 +59,8 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	newOrder, err := h.svc.Create(r.Context(), payload)
 
 	if err != nil {
+		// if errors.Is(err, ErrCustomerNotFound) || errors.Is(err, Er)
+
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

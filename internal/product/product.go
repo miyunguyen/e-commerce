@@ -6,7 +6,8 @@ import (
 )
 
 var (
-	ErrNotFound = errors.New("product not found")
+	ErrNotFound          = errors.New("product not found")
+	ErrInsufficientStock = errors.New("insufficient stock")
 )
 
 type Product struct {
