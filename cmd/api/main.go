@@ -1,15 +1,18 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"time"
 
 	"github.com/miyunguyen/e-commerce/internal/order"
+	"github.com/miyunguyen/e-commerce/internal/product"
 	"github.com/miyunguyen/e-commerce/internal/user"
 )
 
 func main() {
+	ctx := context.Background()
 
 	userRepo := user.NewMemoryRepository()
 	userSvc := user.NewService(userRepo)
@@ -19,10 +22,19 @@ func main() {
 	orderSvc := order.NewService(orderRepo)
 	orderHandler := order.NewHandler(orderSvc)
 
+	productRepo := product.NewMemoryRepository()
+	productSvc := product.NewService(productRepo)
+	productHandler := product.NewHandler(productSvc)
+
 	mux := http.NewServeMux()
 
 	userHandler.Register(mux)
 	orderHandler.Register(mux)
+	productHandler.Register(mux)
+
+	if err := product.Seed(ctx, productRepo); err != nil {
+		log.Fatalln("Failed to seed product: ", err)
+	}
 
 	svr := &http.Server{
 		Addr:              ":8080",
